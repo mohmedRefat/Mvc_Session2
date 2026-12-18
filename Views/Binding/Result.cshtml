@@ -1,0 +1,11 @@
+@model Plan
+@{
+    ViewData["Title"] = "Result";
+}
+
+<h1>New Plan</h1>
+
+<p>Name: @Model.Name</p>
+<p>Price: @Model.Price EGP</p>
+
+<a asp-action="Index">Back</a>

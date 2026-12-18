@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Binding";
+}
+
+<h1>Binding</h1>
+
+<div class="card-box">
+    <h3>Simple (query string)</h3>
+    <form method="get" asp-action="Simple">
+        <input type="text" name="name" class="form-control mb-2" placeholder="Name" />
+        <input type="number" name="age" class="form-control mb-2" placeholder="Age" />
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</div>
+
+<div class="card-box">
+    <h3>Add a plan (form)</h3>
+    <form method="post" asp-action="Create">
+        <input type="text" name="Name" class="form-control mb-2" placeholder="Plan name" />
+        <input type="number" name="Price" class="form-control mb-2" placeholder="Price" />
+        <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+</div>
+
+<a asp-action="ById" asp-route-id="5">By id</a> |
+<a href="/Binding/Mixed/5?name=Ali">Mixed</a>
