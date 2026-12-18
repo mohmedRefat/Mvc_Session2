@@ -1,0 +1,39 @@
+@model List<Plan>
+@{
+    ViewData["Title"] = "Plans";
+}
+
+<h1>Plans</h1>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <input type="number" name="maxPrice" class="form-control d-inline-block w-auto" placeholder="Max price" />
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var plan in Model)
+        {
+            <tr>
+                <td>@plan.Id</td>
+                <td>@plan.Name</td>
+                <td>@plan.Price EGP</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Count == 0)
+{
+    <p>No plans found.</p>
+}
+
+<a asp-action="GetPlans">JSON</a> |
+<a asp-action="DownloadFile">Notes</a>
